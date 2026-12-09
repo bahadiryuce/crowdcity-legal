@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>CrowdCity Lab — TikTok girişi</title>
+<style>body{font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1b1d2e}textarea{width:100%;height:110px;font:13px monospace}button{font:inherit;padding:8px 16px;background:#ffd23a;border:0;border-radius:8px;cursor:pointer}</style></head><body>
+<h1>TikTok girişi tamamlandı</h1>
+<p>Bu sayfa hiçbir yere veri göndermez. Aşağıdaki adresi kopyalayıp <code>npm run tiktok:login</code> çalışan terminale yapıştır.</p>
+<p id="err" style="color:#c0392b"></p>
+<textarea id="u" readonly></textarea>
+<p><button id="c">Kopyala</button> <span id="ok"></span></p>
+<script>
+var u=document.getElementById('u');u.value=location.href;
+var q=new URLSearchParams(location.search);if(q.get('error'))document.getElementById('err').textContent='TikTok hata döndürdü: '+q.get('error')+' '+(q.get('error_description')||'');
+document.getElementById('c').onclick=function(){u.select();navigator.clipboard.writeText(u.value).then(function(){document.getElementById('ok').textContent='Kopyalandı.'})};
+</script></body></html>
